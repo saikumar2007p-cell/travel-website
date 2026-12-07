@@ -1,10 +1,13 @@
 (() => {
   /* =========================================================
-     1. SCROLL-LINKED CANVAS FRAME ANIMATION
+     1. LIGHTWEIGHT SCROLL-LINKED CANVAS FRAME ANIMATION
      ========================================================= */
   const FRAME_COUNT = 300;
   const DAMPING = 10;
-  const CONCURRENCY = 12;
+  const isMobile = window.innerWidth < 768;
+  const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+  const CONCURRENCY = isMobile ? 4 : 6;
+  const FRAME_STEP = saveData ? 12 : isMobile ? 6 : 4;
 
   const canvas = document.getElementById("frame-canvas");
   const ctx = canvas.getContext("2d", { alpha: false });
@@ -27,7 +30,7 @@
   }
 
   function resizeCanvas() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
     viewportWidth = window.innerWidth;
     viewportHeight = window.innerHeight;
     canvas.width = Math.round(viewportWidth * dpr);
@@ -49,38 +52,62 @@
 
     ctx.globalAlpha = alpha;
     ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+
+    // Cleanly remove the bottom-right corner sparkle using the clean area directly below it
+    const wmX = offsetX + drawW * 0.865;
+    const wmY = offsetY + drawH * 0.774;
+    const wmW = drawW * 0.082;
+    const wmH = drawH * 0.118;
+    ctx.save();
+    ctx.beginPath();
+    ctx.ellipse(wmX + wmW * 0.5, wmY + wmH * 0.5, wmW * 0.5, wmH * 0.5, 0, 0, Math.PI * 2);
+    ctx.clip();
+    ctx.drawImage(
+      img,
+      imgW * 0.865,
+      imgH * 0.892,
+      imgW * 0.082,
+      imgH * 0.104,
+      wmX,
+      wmY,
+      wmW,
+      wmH
+    );
+    ctx.restore();
   }
 
-  function findNearestLoaded(index) {
-    if (loaded[index]) return index;
-    for (let offset = 1; offset < FRAME_COUNT; offset++) {
-      const prev = index - offset;
-      if (prev >= 0 && loaded[prev]) return prev;
-      const next = index + offset;
-      if (next < FRAME_COUNT && loaded[next]) return next;
+  function findLoadedBelow(index) {
+    for (let i = Math.floor(index); i >= 0; i--) {
+      if (loaded[i]) return i;
+    }
+    for (let i = Math.ceil(index); i < FRAME_COUNT; i++) {
+      if (loaded[i]) return i;
+    }
+    return -1;
+  }
+
+  function findLoadedAbove(index) {
+    for (let i = Math.ceil(index); i < FRAME_COUNT; i++) {
+      if (loaded[i]) return i;
     }
     return -1;
   }
 
   function renderFrame(position) {
     const clamped = Math.max(0, Math.min(FRAME_COUNT - 1, position));
-    const lowerIdx = Math.floor(clamped);
-    const upperIdx = Math.min(FRAME_COUNT - 1, lowerIdx + 1);
-    const blend = clamped - lowerIdx;
+    const prevIdx = findLoadedBelow(clamped);
+    if (prevIdx === -1) return;
 
-    const baseIdx = findNearestLoaded(lowerIdx);
-    if (baseIdx === -1) return;
+    const nextIdx = findLoadedAbove(clamped);
 
     ctx.globalAlpha = 1;
-    drawCover(frames[baseIdx], 1);
+    drawCover(frames[prevIdx], 1);
 
-    if (
-      blend > 0.01 &&
-      upperIdx !== lowerIdx &&
-      loaded[lowerIdx] &&
-      loaded[upperIdx]
-    ) {
-      drawCover(frames[upperIdx], blend);
+    if (nextIdx > prevIdx) {
+      const blend = (clamped - prevIdx) / (nextIdx - prevIdx);
+      if (blend > 0.01) {
+        drawCover(frames[nextIdx], blend);
+      }
     }
     ctx.globalAlpha = 1;
   }
@@ -121,6 +148,10 @@
 
   function loadSingleFrame(index) {
     return new Promise((resolve) => {
+      if (loaded[index]) {
+        resolve();
+        return;
+      }
       const img = new Image();
       img.decoding = "async";
       img.src = framePath(index);
@@ -128,7 +159,7 @@
       const markReady = () => {
         frames[index] = img;
         loaded[index] = 1;
-        if (index === 0 || Math.abs(index - currentFrame) < 2) {
+        if (index === 0 || Math.abs(index - currentFrame) < 12) {
           needsRedraw = true;
         }
         resolve();
@@ -146,18 +177,36 @@
     });
   }
 
+  async function runQueue(indices) {
+    let cursor = 0;
+    const workers = Array.from({ length: CONCURRENCY }, async () => {
+      while (cursor < indices.length) {
+        const idx = indices[cursor++];
+        await loadSingleFrame(idx);
+      }
+    });
+    await Promise.all(workers);
+  }
+
   async function preloadFrames() {
     await loadSingleFrame(0);
 
-    let cursor = 1;
-    const workers = Array.from({ length: CONCURRENCY }, async () => {
-      while (cursor < FRAME_COUNT) {
-        const index = cursor++;
-        await loadSingleFrame(index);
-      }
-    });
+    // Load coarse keyframes first so full-page scrubbing responds immediately
+    const coarse = [];
+    for (let i = 16; i < FRAME_COUNT; i += 16) {
+      coarse.push(i);
+    }
+    coarse.push(FRAME_COUNT - 1);
+    await runQueue(coarse);
 
-    await Promise.all(workers);
+    if (saveData) return;
+
+    // Backfill at adaptive stride (every 4th frame desktop, 6th frame mobile)
+    const dense = [];
+    for (let i = FRAME_STEP; i < FRAME_COUNT; i += FRAME_STEP) {
+      if (!loaded[i]) dense.push(i);
+    }
+    await runQueue(dense);
   }
 
   window.addEventListener("scroll", updateTargetFromScroll, { passive: true });
@@ -177,20 +226,259 @@
   requestAnimationFrame(tick);
 
   /* =========================================================
-     2. HERO AVATAR FALLBACKS
+     2. HERO WINDOW DESTINATION CYCLE & MOUSE PARALLAX
      ========================================================= */
-  document.querySelectorAll(".avatar-circle img").forEach((img) => {
-    img.addEventListener("error", () => {
-      const initials = img.dataset.initials || "";
-      const fallback = document.createElement("span");
-      fallback.className = "avatar-fallback";
-      fallback.textContent = initials;
-      img.replaceWith(fallback);
+  const WINDOW_LABELS = [
+    "Sunrise Over Paris",
+    "Swiss Alps & Lake Como",
+    "Amalfi Coast & Rome",
+  ];
+  const windowSlides = document.querySelectorAll("[data-window-slide]");
+  const windowLabelEl = document.getElementById("window-dest-label");
+  let activeWindowSlide = 0;
+
+  function showWindowSlide(index) {
+    const safeIdx = ((index % WINDOW_LABELS.length) + WINDOW_LABELS.length) % WINDOW_LABELS.length;
+    activeWindowSlide = safeIdx;
+    windowSlides.forEach((slide, idx) => {
+      slide.classList.toggle("is-active", idx === safeIdx);
     });
-  });
+    if (windowLabelEl) {
+      windowLabelEl.textContent = WINDOW_LABELS[safeIdx];
+    }
+  }
+
+  if (windowSlides.length > 0) {
+    setInterval(() => {
+      if (window.scrollY < window.innerHeight * 0.85) {
+        showWindowSlide(activeWindowSlide + 1);
+      }
+    }, 3800);
+  }
+
+  const heroFrame = document.getElementById("hero-frame");
+  const parisDisplay = document.getElementById("paris-display");
+  const windowPortal = document.getElementById("hero-window-portal");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const supportsHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  if (heroFrame && parisDisplay && windowPortal && !reducedMotion && supportsHover) {
+    heroFrame.addEventListener("mousemove", (event) => {
+      const rect = heroFrame.getBoundingClientRect();
+      const nx = (event.clientX - rect.left) / rect.width - 0.5;
+      const ny = (event.clientY - rect.top) / rect.height - 0.5;
+
+      parisDisplay.style.setProperty("--px", `${(-nx * 22).toFixed(1)}px`);
+      parisDisplay.style.setProperty("--py", `${(-ny * 12).toFixed(1)}px`);
+      windowPortal.style.setProperty("--wx", `${(nx * 10).toFixed(1)}px`);
+      windowPortal.style.setProperty("--wy", `${(ny * 8).toFixed(1)}px`);
+    });
+
+    heroFrame.addEventListener("mouseleave", () => {
+      parisDisplay.style.setProperty("--px", "0px");
+      parisDisplay.style.setProperty("--py", "0px");
+      windowPortal.style.setProperty("--wx", "0px");
+      windowPortal.style.setProperty("--wy", "0px");
+    });
+  }
 
   /* =========================================================
-     3. TRAVELER STORIES INTERACTIVE TABS
+     3. RENDER POPULAR DESTINATIONS & QUOTE PREFILL
+     ========================================================= */
+  const destinationsGrid = document.getElementById("destinations-grid");
+  const inlineDestinationSelect = document.getElementById("inline-destination");
+  const inlineNameInput = document.getElementById("inline-name");
+  const quoteSection = document.getElementById("quote-section");
+  const destinationsList = Array.isArray(window.DESTINATIONS) ? window.DESTINATIONS : [];
+
+  function formatInr(amount) {
+    return `₹${Number(amount).toLocaleString("en-IN")}`;
+  }
+
+  function createWhatsAppIcon() {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("width", "15");
+    svg.setAttribute("height", "15");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "2");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+    svg.innerHTML = '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>';
+    return svg;
+  }
+
+  if (destinationsGrid && destinationsList.length > 0) {
+    destinationsGrid.innerHTML = "";
+    const delays = [80, 160, 240];
+
+    destinationsList.forEach((dest, index) => {
+      const formattedPrice = formatInr(dest.priceInr);
+      const durationText = `${dest.days} Days / ${dest.nights} Nights`;
+
+      const card = document.createElement("article");
+      card.className = "dest-card reveal reveal-up";
+      card.style.setProperty("--reveal-delay", `${delays[index % 3]}ms`);
+      if (index >= 6) {
+        card.classList.add("is-extra-dest");
+        card.hidden = true;
+      }
+
+      const imgWrap = document.createElement("div");
+      imgWrap.className = "dest-img-wrap";
+
+      const img = document.createElement("img");
+      img.src = dest.image;
+      img.alt = dest.alt;
+      img.width = 1200;
+      img.height = 900;
+      img.loading = "lazy";
+      if (dest.external) {
+        img.referrerPolicy = "no-referrer";
+      }
+
+      const overlay = document.createElement("div");
+      overlay.className = "dest-img-overlay";
+
+      const durationEl = document.createElement("div");
+      durationEl.className = "dest-duration";
+      durationEl.textContent = durationText;
+
+      const fromEl = document.createElement("span");
+      fromEl.className = "dest-price-from";
+      fromEl.textContent = "From";
+
+      const priceRow = document.createElement("div");
+      priceRow.className = "dest-price-row";
+
+      const priceAmt = document.createElement("span");
+      priceAmt.className = "dest-price-amount";
+      priceAmt.textContent = formattedPrice;
+
+      const priceUnit = document.createElement("span");
+      priceUnit.className = "dest-price-unit";
+      priceUnit.textContent = "per person";
+
+      priceRow.append(priceAmt, priceUnit);
+      overlay.append(durationEl, fromEl, priceRow);
+      imgWrap.append(img, overlay);
+
+      const body = document.createElement("div");
+      body.className = "dest-card-body";
+
+      const inclusions = document.createElement("p");
+      inclusions.className = "dest-inclusions";
+      inclusions.textContent =
+        "Twin sharing · Hotels, transfers and sightseeing included · Flights extra";
+
+      const nameEl = document.createElement("h3");
+      nameEl.className = "dest-name";
+      nameEl.textContent = dest.name;
+
+      const descEl = document.createElement("p");
+      descEl.className = "dest-desc";
+      descEl.textContent = dest.description;
+
+      const waMessage = `Hi Paris Travel, I'd like a quote for ${dest.name} (${durationText}, From ${formattedPrice} per person).`;
+      const waLink = document.createElement("a");
+      waLink.className = "dest-cta-btn";
+      waLink.href = `https://wa.me/?text=${encodeURIComponent(waMessage)}`;
+      waLink.target = "_blank";
+      waLink.rel = "noopener noreferrer";
+      waLink.append(createWhatsAppIcon());
+      const waText = document.createElement("span");
+      waText.textContent = "Get quote on WhatsApp";
+      waLink.appendChild(waText);
+
+      body.append(inclusions, nameEl, descEl, waLink);
+      card.append(imgWrap, body);
+      destinationsGrid.appendChild(card);
+    });
+  }
+
+  if (inlineDestinationSelect && destinationsList.length > 0) {
+    inlineDestinationSelect.innerHTML = "";
+    destinationsList.forEach((dest) => {
+      const opt = document.createElement("option");
+      opt.value = dest.name;
+      opt.textContent = `${dest.name} (From ${formatInr(dest.priceInr)})`;
+      inlineDestinationSelect.appendChild(opt);
+    });
+    const customOpt = document.createElement("option");
+    customOpt.value = "Custom Multi-City Europe";
+    customOpt.textContent = "Custom Multi-City Europe";
+    inlineDestinationSelect.appendChild(customOpt);
+  }
+
+  const viewAllDestBtn = document.getElementById("view-all-dest-btn");
+  const extraDestCards = document.querySelectorAll(".is-extra-dest");
+
+  if (viewAllDestBtn && extraDestCards.length > 0) {
+    viewAllDestBtn.addEventListener("click", () => {
+      const expanding = viewAllDestBtn.getAttribute("aria-expanded") !== "true";
+      viewAllDestBtn.setAttribute("aria-expanded", String(expanding));
+      const labelEl = viewAllDestBtn.querySelector("span");
+      if (labelEl) {
+        labelEl.textContent = expanding ? "Show fewer destinations" : "View all destinations";
+      }
+
+      extraDestCards.forEach((card) => {
+        card.hidden = !expanding;
+        if (expanding) {
+          card.classList.remove("is-visible");
+          requestAnimationFrame(() => {
+            card.classList.add("is-visible");
+          });
+        }
+      });
+
+      updateTargetFromScroll();
+    });
+  }
+
+  /* =========================================================
+     5. INLINE QUOTE FORM VALIDATION & SUBMISSION
+     ========================================================= */
+  const inlineQuoteForm = document.getElementById("inline-quote-form");
+  const inlineContactInput = document.getElementById("inline-contact");
+  const inlineTravelersInput = document.getElementById("inline-travelers");
+  const inlineErrorEl = document.getElementById("inline-form-error");
+  const inlineSuccessEl = document.getElementById("inline-form-success");
+
+  if (inlineQuoteForm) {
+    inlineQuoteForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const nameVal = (inlineNameInput?.value || "").trim();
+      const contactVal = (inlineContactInput?.value || "").trim();
+      const destVal = inlineDestinationSelect?.value || "Paris & Provence";
+      const travelersVal = (inlineTravelersInput?.value || "").trim();
+
+      inlineSuccessEl.hidden = true;
+
+      if (!nameVal) {
+        inlineErrorEl.textContent = "Please enter your name.";
+        inlineErrorEl.hidden = false;
+        return;
+      }
+      if (!contactVal || contactVal.length < 5) {
+        inlineErrorEl.textContent = "Please enter a valid email address or WhatsApp number.";
+        inlineErrorEl.hidden = false;
+        return;
+      }
+
+      inlineErrorEl.hidden = true;
+      inlineSuccessEl.textContent = `Thank you, ${nameVal}! Your ${destVal} proposal${
+        travelersVal ? ` (${travelersVal})` : ""
+      } is queued — our advisor will send your itemized INR quote to ${contactVal} within 2 hours.`;
+      inlineSuccessEl.hidden = false;
+      inlineQuoteForm.reset();
+    });
+  }
+
+  /* =========================================================
+     6. TRAVELER STORIES INTERACTIVE TABS & METRIC COUNT-UP
      ========================================================= */
   const TRAVELER_STORIES = [
     {
@@ -213,8 +501,8 @@
     {
       id: "swiss-como",
       tabLabel: "SWISS ALPS & COMO",
-      portrait: "assets/images/avatar_user_2_1796626792464.jpg",
-      portraitAlt: "Priya Sharma portrait",
+      portrait: "https://wallpaperaccess.com/full/1922532.jpg",
+      portraitAlt: "Colorful lakeside village along Lake Como in Italy",
       initials: "PS",
       quote:
         "“HONEST PRICES WITH ZERO SURPRISES AND FRIENDLY WHATSAPP SUPPORT FROM OUR FIRST CALL TO THE DAY WE FLEW HOME. THE SMOOTHEST FAMILY HOLIDAY WE HAVE TAKEN.”",
@@ -229,8 +517,9 @@
     {
       id: "amalfi-rome",
       tabLabel: "AMALFI & ROME",
-      portrait: "assets/images/avatar_user_4_1796626791701.jpg",
-      portraitAlt: "Daniel Brooks portrait",
+      portrait:
+        "https://images.musement.com/cover/0002/49/positano-fotolia-75249551-subscription-l-jpg_header-148717.jpeg",
+      portraitAlt: "Positano coastal village along the Amalfi Coast in Italy",
       initials: "DB",
       quote:
         "“WE TOLD PARIS TRAVEL WHERE WE WANTED TO GO AND OUR BUDGET, AND THEY PLANNED A COASTAL ITINERARY WE NEVER COULD HAVE PULLED TOGETHER ON OUR OWN.”",
@@ -256,13 +545,11 @@
 
   function animateMetrics() {
     const runId = ++metricAnimRunId;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const metricValueEls = metricsEl.querySelectorAll(".metric-value");
-    if (reducedMotion) return;
+    if (reducedMotion || !metricsEl) return;
 
+    const metricValueEls = metricsEl.querySelectorAll(".metric-value");
     const parsed = Array.from(metricValueEls).map((el) => {
       const targetText = el.dataset.targetValue || el.textContent || "";
-      // Match simple leading integer or decimal (avoiding ratios like "24/7")
       const match = targetText.includes("/") ? null : targetText.match(/^(\d+(?:\.\d+)?)(.*)$/);
       return { el, targetText, match };
     });
@@ -369,7 +656,7 @@
   renderStory(TRAVELER_STORIES[0].id, false);
 
   /* =========================================================
-     4. NAVIGATION & BANNER MODAL
+     7. NAVIGATION & BANNER MODAL
      ========================================================= */
   const HOLIDAY_PACKAGES = [
     {
@@ -377,21 +664,21 @@
       spec: "7 Days · 4-Star Boutique Stays · Private Transfers",
       detail:
         "Curated Eiffel district mornings, Loire chateaux day trips, and local culinary tastings.",
-      price: "$2,450 / guest",
+      price: `From ${formatInr(destinationsList[0]?.priceInr ?? 145000)}`,
     },
     {
-      name: "Swiss Alps & Lake Como",
-      spec: "9 Days · Scenic Rail Passes · Hand-Picked Hotels",
+      name: "Swiss Alps & Como",
+      spec: "8 Days · Scenic Rail Passes · Hand-Picked Hotels",
       detail:
         "Panoramic alpine rail routes paired with lakeside villas and flexible daily pacing.",
-      price: "$3,180 / guest",
+      price: `From ${formatInr(destinationsList[1]?.priceInr ?? 195000)}`,
     },
     {
       name: "Amalfi Coast & Rome Classics",
       spec: "8 Days · Guided Heritage Walks · Coastal Ferries",
       detail:
-        "Private skip-the-line cultural visits in Rome followed by four unhurried nights on the coast.",
-      price: "$2,890 / guest",
+        "Private skip-the-line cultural visits in Rome followed by unhurried nights on the coast.",
+      price: `From ${formatInr(destinationsList[2]?.priceInr ?? 175000)}`,
     },
   ];
 
@@ -404,7 +691,7 @@
     {
       title: "02. Honest, Transparent Pricing",
       detail:
-        "Clear itemized quotes with no hidden agency markups or surprise local fees.",
+        "Clear itemized quotes in INR with no hidden agency markups or surprise local fees.",
     },
     {
       title: "03. Door-to-Door Live Support",
@@ -413,29 +700,11 @@
     },
   ];
 
-  const BLOG_ARTICLES = [
-    {
-      date: "November 2026",
-      readTime: "4 min read",
-      title: "How to Choose the Right Paris Arrondissement for Your Stay",
-      summary:
-        "A practical neighborhood guide comparing walkability, dining, and boutique hotel charm.",
-    },
-    {
-      date: "October 2026",
-      readTime: "5 min read",
-      title: "Planning a Multi-City European Trip Without Rushing",
-      summary:
-        "Why three nights per stop and direct morning trains transform the pace of your holiday.",
-    },
-  ];
-
   const MODAL_TITLES = {
     packages: "Holiday Packages",
     "custom-trips": "Custom Trips",
     about: "About Paris Travel",
     services: "Our Travel Services",
-    blog: "Paris Travel Journal",
     "plan-trip": "Plan My Trip",
     whatsapp: "Chat on WhatsApp",
   };
@@ -486,7 +755,7 @@
     svg.setAttribute("height", "14");
     svg.setAttribute("fill", "none");
     svg.setAttribute("stroke", "currentColor");
-    svg.setAttribute("stroke-width", "2");
+    svg.setAttribute("stroke-width", "2.2");
     svg.setAttribute("stroke-linecap", "round");
     svg.setAttribute("stroke-linejoin", "round");
     svg.setAttribute("aria-hidden", "true");
@@ -505,8 +774,7 @@
     svg.setAttribute("stroke-linecap", "round");
     svg.setAttribute("stroke-linejoin", "round");
     svg.setAttribute("aria-hidden", "true");
-    svg.innerHTML =
-      '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>';
+    svg.innerHTML = '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>';
     return svg;
   }
 
@@ -588,7 +856,7 @@
     contactInput.id = "trip-contact";
     contactInput.type = section === "whatsapp" ? "tel" : "email";
     contactInput.placeholder =
-      section === "whatsapp" ? "+33 6 12 34 56 78" : "claire@example.com";
+      section === "whatsapp" ? "+91 98765 43210" : "claire@example.com";
     contactInput.className = "form-input";
     contactGroup.append(contactLabel, contactInput);
 
@@ -686,7 +954,7 @@
       const returnBtn = document.createElement("button");
       returnBtn.type = "button";
       returnBtn.className = "btn-form-submit";
-      returnBtn.textContent = "Return to Banner";
+      returnBtn.textContent = "Return to Page";
       returnBtn.addEventListener("click", closeModal);
 
       successBox.append(iconCircle, heading, message, returnBtn);
@@ -767,7 +1035,7 @@
       p.className = "modal-card-text";
       p.style.fontSize = "15px";
       p.textContent =
-        "Paris Travel crafts hand-planned holidays with honest pricing and personal support from your very first call to the day you return home. Whether you choose a curated Holiday Package or a tailor-made Custom Trip, our advisors handle every detail.";
+        "Paris Travel crafts hand-planned European holidays with transparent INR pricing and dedicated advisor support from your very first call to the day you return home.";
 
       const grid = document.createElement("div");
       grid.className = "modal-about-grid";
@@ -775,12 +1043,12 @@
       const box1 = document.createElement("div");
       box1.className = "modal-about-box";
       box1.innerHTML =
-        '<div style="font-size:14px;font-weight:600;color:#fff;">Holiday Packages</div><div style="margin-top:4px;font-size:12px;color:#fff;">Your Dream Holiday, Planned for You</div>';
+        '<div style="font-size:14px;font-weight:600;color:#fff;">Holiday Packages</div><div style="margin-top:4px;font-size:12px;color:#fbbf24;">Your Dream Holiday, Planned for You</div>';
 
       const box2 = document.createElement("div");
       box2.className = "modal-about-box";
       box2.innerHTML =
-        '<div style="font-size:14px;font-weight:600;color:#fff;">Custom Trips</div><div style="margin-top:4px;font-size:12px;color:#fff;">Tell Us Where, We\'ll Plan the Rest</div>';
+        '<div style="font-size:14px;font-weight:600;color:#fff;">Custom Trips</div><div style="margin-top:4px;font-size:12px;color:#fbbf24;">Tell Us Where, We\'ll Plan the Rest</div>';
 
       grid.append(box1, box2);
       stack.append(p, grid);
@@ -823,37 +1091,6 @@
       ctaWrap.appendChild(btn);
       stack.appendChild(ctaWrap);
       modalBody.appendChild(stack);
-    } else if (section === "blog") {
-      const stack = document.createElement("div");
-      stack.className = "modal-stack";
-
-      BLOG_ARTICLES.forEach((post) => {
-        const article = document.createElement("article");
-        article.className = "modal-card";
-
-        const meta = document.createElement("div");
-        meta.style.display = "flex";
-        meta.style.alignItems = "center";
-        meta.style.gap = "8px";
-        meta.style.fontSize = "12px";
-        meta.style.color = "#fff";
-        meta.textContent = `${post.date} · ${post.readTime}`;
-
-        const title = document.createElement("h3");
-        title.className = "modal-card-title";
-        title.style.marginTop = "8px";
-        title.textContent = post.title;
-
-        const summary = document.createElement("p");
-        summary.className = "modal-card-text";
-        summary.style.marginTop = "6px";
-        summary.textContent = post.summary;
-
-        article.append(meta, title, summary);
-        stack.appendChild(article);
-      });
-
-      modalBody.appendChild(stack);
     } else {
       renderFormSection(section);
     }
@@ -876,6 +1113,16 @@
     });
   });
 
+  document.querySelectorAll(".nav-link-anchor").forEach((anchor) => {
+    anchor.addEventListener("click", () => {
+      const label = anchor.dataset.navLabel;
+      if (label) {
+        setActiveNav(label);
+        setMobileMenu(false);
+      }
+    });
+  });
+
   modalCloseBtn.addEventListener("click", closeModal);
   modalBackdrop.addEventListener("click", closeModal);
   modalPanel.addEventListener("click", (event) => event.stopPropagation());
@@ -887,46 +1134,72 @@
   });
 
   /* =========================================================
-     5. SCROLL-TRIGGERED SECTION & CARD ANIMATIONS
+     8. SCROLL-TRIGGERED SECTION & CARD ANIMATIONS (With 1s Safety Net)
      ========================================================= */
   const revealSections = document.querySelectorAll("[data-reveal-section]");
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const revealedSections = new WeakSet();
 
-  function setSectionRevealed(section, visible) {
-    const items = section.querySelectorAll(".reveal");
-    items.forEach((el) => {
-      el.classList.toggle("is-visible", visible);
+  function revealSection(section) {
+    if (revealedSections.has(section)) return;
+    revealedSections.add(section);
+
+    section.querySelectorAll(".reveal").forEach((el) => {
+      el.classList.add("is-visible");
     });
-    if (visible && section.classList.contains("testimonials-section")) {
+    if (section.classList.contains("features-section")) {
+      section.classList.add("is-tower-active");
+    }
+    if (section.classList.contains("testimonials-section")) {
       animateMetrics();
     }
   }
 
-  if (prefersReducedMotion || !("IntersectionObserver" in window)) {
-    revealSections.forEach((section) => setSectionRevealed(section, true));
+  function revealVisibleOrPassedSections() {
+    const triggerY = window.innerHeight * 0.94;
+    revealSections.forEach((section) => {
+      const rect = section.getBoundingClientRect();
+      if (rect.top <= triggerY) {
+        revealSection(section);
+      }
+    });
+  }
+
+  if (reducedMotion || !("IntersectionObserver" in window)) {
+    revealSections.forEach((section) => revealSection(section));
   } else {
     const sectionObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            setSectionRevealed(entry.target, true);
-          } else if (entry.intersectionRatio === 0) {
-            setSectionRevealed(entry.target, false);
+            revealSection(entry.target);
           }
         });
       },
       {
-        threshold: [0, 0.14],
-        rootMargin: "0px 0px -40px 0px",
+        threshold: 0.04,
       }
     );
 
     revealSections.forEach((section) => {
       sectionObserver.observe(section);
-      const rect = section.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.9 && rect.bottom > 0) {
-        setSectionRevealed(section, true);
-      }
     });
+
+    window.addEventListener("scroll", revealVisibleOrPassedSections, { passive: true });
+    revealVisibleOrPassedSections();
+
+    // 1.5-second safety fallback: show visible/passed content and reveal all if observer has not triggered
+    setTimeout(() => {
+      revealVisibleOrPassedSections();
+      document.querySelectorAll(".reveal").forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 1.15 || !revealedSections.size) {
+          el.classList.add("is-visible");
+        }
+      });
+      const featuresEl = document.querySelector(".features-section");
+      if (featuresEl && featuresEl.getBoundingClientRect().top < window.innerHeight * 1.15) {
+        featuresEl.classList.add("is-tower-active");
+      }
+    }, 1500);
   }
 })();

@@ -3,15 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Paris Travel — Travel Better with Paris Travel</title>
+    <title>Paris Travel — Your Next Trip Starts Here</title>
     <meta
       name="description"
-      content="Hand-planned trips, honest prices and friendly support from the first call to the day you return home."
+      content="Hand-planned European trips, transparent pricing in INR, and friendly live support from your first call until you return home."
     />
-    <meta property="og:title" content="Paris Travel — Travel Better with Paris Travel" />
+    <meta property="og:title" content="Paris Travel — Your Next Trip Starts Here" />
     <meta
       property="og:description"
-      content="Hand-planned trips, honest prices and friendly support from the first call to the day you return home."
+      content="Hand-planned European trips, transparent pricing, and friendly live support from your first call until you return home."
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -31,13 +31,24 @@
 
     <!-- Scrollable Website Layout Overlaid on the Animation -->
     <main class="page-shell">
-      <!-- SECTION 1: PARIS TRAVEL HERO BANNER -->
+      <!-- SECTION 1: HERO BANNER WITH LAYERED PARIS WORDMARK & SUNRISE DESTINATION WINDOW -->
       <div class="hero-stage">
-        <section aria-label="Paris Travel Hero Banner" class="hero-frame">
+        <section aria-label="Paris Travel Hero Banner" class="hero-frame" id="hero-frame">
+          <!-- Depth Layer 1: Giant Evenly Spaced PARIS Letters (Mouse Parallax) -->
+          <div class="paris-display-wrap hero-anim hero-anim-scale" style="--hero-delay: 120ms" aria-hidden="true">
+            <div id="paris-display" class="paris-display">
+              <span>P</span>
+              <span>A</span>
+              <span>R</span>
+              <span>I</span>
+              <span>S</span>
+            </div>
+          </div>
+
+          <!-- Depth Layer 2: Foreground Header & Content -->
           <div class="hero-top-group">
-            <!-- Top Navigation Pill -->
             <header class="site-header hero-anim" style="--hero-delay: 40ms">
-              <a href="#home" data-nav-label="Home" data-modal="" class="brand-link">
+              <a href="#hero-frame" data-nav-label="Home" data-modal="" class="brand-link">
                 <svg viewBox="0 0 28 28" class="brand-logo-svg" fill="none" aria-hidden="true">
                   <circle cx="14" cy="14" r="12" fill="#FFFFFF" />
                   <path d="M2 14H26" stroke="#000000" stroke-width="2" />
@@ -53,18 +64,18 @@
                 <button type="button" class="nav-btn is-active" data-nav-label="Home" data-modal="">
                   Home
                 </button>
-                <button type="button" class="nav-btn" data-nav-label="About us" data-modal="about">
-                  About us
-                </button>
+                <a href="#destinations" class="nav-btn nav-link-anchor" data-nav-label="Destinations">
+                  Destinations
+                </a>
                 <button type="button" class="nav-btn" data-nav-label="Packages" data-modal="packages">
                   Packages
                 </button>
                 <button type="button" class="nav-btn" data-nav-label="Services" data-modal="services">
                   Services
                 </button>
-                <button type="button" class="nav-btn" data-nav-label="Blog" data-modal="blog">
-                  Blog
-                </button>
+                <a href="#quote-section" class="nav-btn nav-link-anchor" data-nav-label="Quote">
+                  Get Quote
+                </a>
               </nav>
 
               <div class="header-actions">
@@ -115,73 +126,32 @@
 
             <!-- Mobile Navigation Dropdown -->
             <nav id="mobile-nav" aria-label="Mobile Navigation" class="mobile-nav" hidden>
-              <button
-                type="button"
-                class="mobile-nav-btn is-active"
-                data-nav-label="Home"
-                data-modal=""
-              >
+              <button type="button" class="mobile-nav-btn is-active" data-nav-label="Home" data-modal="">
                 Home
               </button>
-              <button type="button" class="mobile-nav-btn" data-nav-label="About us" data-modal="about">
-                About us
-              </button>
-              <button
-                type="button"
-                class="mobile-nav-btn"
-                data-nav-label="Packages"
-                data-modal="packages"
-              >
+              <a href="#destinations" class="mobile-nav-btn nav-link-anchor" data-nav-label="Destinations">
+                Destinations
+              </a>
+              <button type="button" class="mobile-nav-btn" data-nav-label="Packages" data-modal="packages">
                 Packages
               </button>
-              <button
-                type="button"
-                class="mobile-nav-btn"
-                data-nav-label="Services"
-                data-modal="services"
-              >
+              <button type="button" class="mobile-nav-btn" data-nav-label="Services" data-modal="services">
                 Services
               </button>
-              <button type="button" class="mobile-nav-btn" data-nav-label="Blog" data-modal="blog">
-                Blog
-              </button>
+              <a href="#quote-section" class="mobile-nav-btn nav-link-anchor" data-nav-label="Quote">
+                Get Quote
+              </a>
             </nav>
-
-            <!-- Giant Full-Width "PARIS" Display Wordmark -->
-            <div class="paris-display-wrap hero-anim hero-anim-scale" style="--hero-delay: 140ms" aria-hidden="true">
-              <svg
-                viewBox="0 0 1160 190"
-                class="paris-display-svg"
-                role="img"
-                aria-label="PARIS"
-              >
-                <text
-                  x="580"
-                  y="168"
-                  text-anchor="middle"
-                  fill="#FFFFFF"
-                  font-family="'DM Sans', sans-serif"
-                  font-weight="800"
-                  font-size="218"
-                  textLength="1115"
-                  lengthAdjust="spacing"
-                >
-                  PARIS
-                </text>
-              </svg>
-            </div>
           </div>
 
-          <!-- Lower Hero Area: Leaves Center Window Open for Airplane Frame -->
+          <!-- Lower Hero Area -->
           <div class="hero-lower">
             <!-- Bottom Left Column -->
             <div class="hero-left">
               <h1 class="hero-headline hero-anim" style="--hero-delay: 240ms">
-                Travel
+                Your Next Trip
                 <br />
-                Better with
-                <br />
-                Paris Travel
+                Starts Here.
               </h1>
 
               <p class="hero-subtext hero-anim" style="--hero-delay: 340ms">
@@ -192,6 +162,20 @@
               <div class="hero-ctas hero-anim" style="--hero-delay: 430ms">
                 <button type="button" class="btn-cta-primary" data-modal="plan-trip">
                   <span>Plan My Trip</span>
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
                 </button>
 
                 <button type="button" class="btn-cta-secondary" data-modal="whatsapp">
@@ -213,113 +197,61 @@
               </div>
             </div>
 
-            <!-- Bottom Right Column -->
+            <!-- Far Right Column: Sunrise Over Paris Circle + Rating/Avatar Bar Below -->
             <div class="hero-right">
-              <div class="hero-card-grid">
-                <button type="button" class="glass-mini-card hero-anim" style="--hero-delay: 300ms" data-modal="packages">
-                  <div class="mini-card-label-row">
-                    <svg
-                      viewBox="0 0 24 24"
-                      width="16"
-                      height="16"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M6 20h0a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h0"
-                      />
-                      <path d="M8 18V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v14" />
-                      <path d="M10 20h4" />
-                      <circle cx="16" cy="20" r="2" />
-                      <circle cx="8" cy="20" r="2" />
-                    </svg>
-                    <span class="mini-card-label">Holiday Packages</span>
+              <div id="hero-window-portal" class="hero-window-portal hero-anim" style="--hero-delay: 300ms">
+                <div class="window-bezel">
+                  <div class="window-glass">
+                    <div class="window-sunrise-glow"></div>
+                    <img
+                      src="https://res.cloudinary.com/dkcpmr7a4/image/upload/f_auto/q_auto/Screenshot_2026-12-07_134034.png"
+                      alt="Sunrise Over Paris"
+                      class="window-dest-img is-active"
+                      data-window-slide="0"
+                      referrerpolicy="no-referrer"
+                    />
+                    <img
+                      src="https://wallpaperaccess.com/full/1922532.jpg"
+                      alt="Swiss Alps and Lake Como"
+                      class="window-dest-img"
+                      data-window-slide="1"
+                      referrerpolicy="no-referrer"
+                    />
+                    <img
+                      src="https://images.musement.com/cover/0002/49/positano-fotolia-75249551-subscription-l-jpg_header-148717.jpeg"
+                      alt="Amalfi Coast and Rome"
+                      class="window-dest-img"
+                      data-window-slide="2"
+                      referrerpolicy="no-referrer"
+                    />
+                    <div class="window-warm-tint"></div>
                   </div>
-                  <span class="mini-card-title">Your Dream Holiday, Planned for You</span>
-                </button>
-
-                <button type="button" class="glass-mini-card hero-anim" style="--hero-delay: 380ms" data-modal="custom-trips">
-                  <div class="mini-card-label-row">
-                    <svg
-                      viewBox="0 0 24 24"
-                      width="16"
-                      height="16"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"
-                      />
-                      <circle cx="12" cy="12" r="10" />
-                    </svg>
-                    <span class="mini-card-label">Custom Trips</span>
-                  </div>
-                  <span class="mini-card-title">Tell Us Where, We'll Plan the Rest</span>
-                </button>
+                </div>
+                <div class="window-dest-pill">
+                  <span class="window-dest-dot" aria-hidden="true"></span>
+                  <span id="window-dest-label">Sunrise Over Paris</span>
+                </div>
               </div>
 
               <!-- Social Proof Pill Bar -->
-              <button type="button" class="social-proof-pill hero-anim" style="--hero-delay: 460ms" data-modal="about">
+              <button type="button" class="social-proof-pill hero-anim" style="--hero-delay: 420ms" data-modal="about">
                 <div class="avatar-stack">
-                  <div class="avatar-circle">
-                    <img
-                      src="assets/images/avatar_user_1_1796626789748.jpg"
-                      alt="Paris Travel guest portrait"
-                      data-initials="JM"
-                      referrerpolicy="no-referrer"
-                    />
-                  </div>
-                  <div class="avatar-circle">
-                    <img
-                      src="assets/images/avatar_user_2_1796626792464.jpg"
-                      alt="Paris Travel customer portrait"
-                      data-initials="PR"
-                      referrerpolicy="no-referrer"
-                    />
-                  </div>
-                  <div class="avatar-circle">
-                    <img
-                      src="assets/images/avatar_user_3_1796626790911.jpg"
-                      alt="Paris Travel family traveler portrait"
-                      data-initials="CL"
-                      referrerpolicy="no-referrer"
-                    />
-                  </div>
-                  <div class="avatar-circle">
-                    <img
-                      src="assets/images/avatar_user_4_1796626791701.jpg"
-                      alt="Paris Travel explorer portrait"
-                      data-initials="DK"
-                      referrerpolicy="no-referrer"
-                    />
-                  </div>
-                  <div class="avatar-circle">
-                    <img
-                      src="assets/images/avatar_user_5_1796626793373.jpg"
-                      alt="Paris Travel worldwide traveler portrait"
-                      data-initials="NA"
-                      referrerpolicy="no-referrer"
-                    />
-                  </div>
+                  <div class="avatar-circle"><span class="avatar-fallback">JM</span></div>
+                  <div class="avatar-circle"><span class="avatar-fallback">PR</span></div>
+                  <div class="avatar-circle"><span class="avatar-fallback">CL</span></div>
+                  <div class="avatar-circle"><span class="avatar-fallback">DK</span></div>
+                  <div class="avatar-circle"><span class="avatar-fallback">NA</span></div>
                 </div>
 
                 <div class="rating-col">
                   <div class="stars-row" aria-label="5 out of 5 stars">
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="#FACC15" stroke="#FACC15" stroke-width="1.5" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="#FACC15" stroke="#FACC15" stroke-width="1.5" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="#FACC15" stroke="#FACC15" stroke-width="1.5" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="#FACC15" stroke="#FACC15" stroke-width="1.5" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="#FACC15" stroke="#FACC15" stroke-width="1.5" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.5" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.5" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.5" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.5" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.5" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
                   </div>
-                  <span class="rating-text">10K+ Worldwide Travelers</span>
+                  <span class="rating-text">Hand-Planned · Direct Support</span>
                 </div>
               </button>
             </div>
@@ -327,7 +259,43 @@
         </section>
       </div>
 
-      <!-- SECTION 2: TRUSTED TRAVEL PARTNERS -->
+      <!-- SECTION 2: POPULAR DESTINATIONS ROW -->
+      <section id="destinations" aria-label="Popular Destinations" class="destinations-section" data-reveal-section>
+        <div class="section-header-row reveal reveal-up" style="--reveal-delay: 0ms">
+          <div>
+            <span class="section-eyebrow">Curated Routes</span>
+            <h2 class="section-title">Popular Destinations</h2>
+          </div>
+          <p class="section-subtitle">
+            Transparent per-guest starting prices including boutique stays, scenic transfers, and
+            live WhatsApp concierge support.
+          </p>
+        </div>
+
+        <!-- PLACEHOLDER PRICES - replace with real rates -->
+        <div id="destinations-grid" class="destinations-grid"></div>
+
+        <p class="destinations-note reveal reveal-up" style="--reveal-delay: 140ms">
+          Prices are indicative and vary with travel dates and group size. Message us for an exact
+          quote.
+        </p>
+
+        <div class="destinations-more-wrap reveal reveal-up" style="--reveal-delay: 160ms">
+          <button
+            type="button"
+            id="view-all-dest-btn"
+            class="btn-view-all-dest"
+            aria-expanded="false"
+          >
+            <span>View all destinations</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- SECTION 3: TRUSTED TRAVEL PARTNERS -->
       <section aria-label="Trusted Travel Partners" class="partners-section" data-reveal-section>
         <h2 class="partners-headline reveal reveal-blur" style="--reveal-delay: 0ms">
           Trusted Travel Partners for Every Step of Your Journey
@@ -396,7 +364,7 @@
                 />
                 <circle cx="12" cy="12" r="2.2" fill="#FFFFFF" />
               </svg>
-            <span class="partner-name">ATELIER VOYAGE</span>
+              <span class="partner-name">ATELIER VOYAGE</span>
             </li>
 
             <li class="partner-item reveal reveal-scale" style="--reveal-delay: 540ms">
@@ -414,8 +382,8 @@
         </div>
       </section>
 
-      <!-- SECTION 3: TRAVELER STORIES -->
-      <section aria-label="Traveler Stories" class="testimonials-section" data-reveal-section>
+      <!-- SECTION 4: CUSTOMER STORIES & REAL REVIEWS -->
+      <section aria-label="Traveler Stories and Reviews" class="testimonials-section" data-reveal-section>
         <div class="testimonials-topbar">
           <div role="tablist" aria-label="Select traveler story" class="story-tablist reveal reveal-up" style="--reveal-delay: 0ms">
             <button
@@ -448,11 +416,12 @@
           </div>
 
           <p class="testimonials-summary reveal reveal-up" style="--reveal-delay: 110ms">
-            Real itineraries and transparent savings shared by travelers who explored Europe with Paris
-            Travel.
+            Real itineraries, honest INR pricing, and verified reviews shared by travelers who explored
+            Europe with us.
           </p>
         </div>
 
+        <!-- PLACEHOLDER: replace sample testimonials below with real customer quotes and verified details -->
         <div class="testimonials-grid">
           <div id="story-portrait-wrap" class="portrait-card reveal reveal-left" style="--reveal-delay: 160ms"></div>
 
@@ -467,126 +436,315 @@
             </div>
           </div>
         </div>
+
+        <!-- Sample Customer Feedback Strip -->
+        <div class="reviews-grid">
+          <article class="review-card reveal reveal-up" style="--reveal-delay: 120ms">
+            <div class="review-stars" aria-label="5 stars">★★★★★</div>
+            <p class="review-text">
+              "Our 10-day France itinerary ran like clockwork. Every train seat, Louvre slot, and
+              boutique stay in Saint-Germain was pre-arranged before we landed."
+            </p>
+            <div class="review-author-row">
+              <span class="review-avatar-badge">CL</span>
+              <div>
+                <div class="review-name">Claire L.</div>
+                <div class="review-trip">Paris &amp; Provence Itinerary</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card reveal reveal-up" style="--reveal-delay: 200ms">
+            <div class="review-stars" aria-label="5 stars">★★★★★</div>
+            <p class="review-text">
+              "Clear quote in rupees with zero surprise fees. When our Geneva flight was delayed,
+              their WhatsApp advisor rebooked our hotel transfer within 10 minutes."
+            </p>
+            <div class="review-author-row">
+              <span class="review-avatar-badge">PS</span>
+              <div>
+                <div class="review-name">Priya S.</div>
+                <div class="review-trip">Swiss Alps &amp; Como Itinerary</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card reveal reveal-up" style="--reveal-delay: 280ms">
+            <div class="review-stars" aria-label="5 stars">★★★★★</div>
+            <p class="review-text">
+              "They listened to our pace and gave us cliffside stays in Positano we never would have
+              found on aggregator sites. Worth every rupee."
+            </p>
+            <div class="review-author-row">
+              <span class="review-avatar-badge">DB</span>
+              <div>
+                <div class="review-name">Daniel B.</div>
+                <div class="review-trip">Amalfi Coast &amp; Rome Itinerary</div>
+              </div>
+            </div>
+          </article>
+        </div>
       </section>
 
-      <!-- SECTION 4: WHY TRAVEL WITH PARIS TRAVEL (Split Cards Framing Eiffel Tower) -->
-      <section aria-label="Why Travel with Paris Travel" class="features-section" data-reveal-section>
-        <div class="features-grid">
-          <!-- Left Column: 2 Stacked Banner-Style Cards -->
-          <div class="features-col">
-            <button type="button" class="feature-card reveal reveal-left" style="--reveal-delay: 0ms" data-modal="packages">
-              <div class="feature-label-row">
-                <svg
-                  viewBox="0 0 24 24"
-                  width="16"
-                  height="16"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
-                  />
-                  <circle cx="12" cy="10" r="3" />
-                </svg>
-                <span class="feature-label">Hand-Picked Stays</span>
-              </div>
-              <h3 class="feature-headline">Boutique Hotels Chosen for Location &amp; Charm</h3>
-              <p class="feature-description">
-                Walkable central neighborhoods vetted firsthand by our Paris Travel advisors.
-              </p>
-            </button>
+      <!-- SECTION 5: WHY TRAVEL WITH US (Connected to Eiffel Tower) -->
+      <section aria-label="Why Travellers Trust Us" class="features-section" data-reveal-section>
+        <div class="features-header reveal reveal-up" style="--reveal-delay: 0ms">
+          <span class="section-eyebrow">Why Paris Travel</span>
+          <h2 class="features-title">Why Travellers Trust Us</h2>
+        </div>
 
-            <button type="button" class="feature-card reveal reveal-left" style="--reveal-delay: 140ms" data-modal="plan-trip">
-              <div class="feature-label-row">
-                <svg
-                  viewBox="0 0 24 24"
-                  width="16"
-                  height="16"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"
-                  />
-                  <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
-                </svg>
-                <span class="feature-label">Honest Pricing</span>
-              </div>
-              <h3 class="feature-headline">Clear Itemized Quotes with Zero Hidden Fees</h3>
-              <p class="feature-description">
-                Straightforward rates for stays, rail, and transfers before you book.
-              </p>
-            </button>
+        <div class="features-stage">
+          <!-- Glowing Connector Lines from Cards to Eiffel Tower (Desktop) -->
+          <svg
+            class="tower-connectors"
+            viewBox="0 0 1080 430"
+            preserveAspectRatio="none"
+            fill="none"
+            aria-hidden="true"
+          >
+            <!-- Top Left Card -> Upper Tower -->
+            <path
+              class="connector-path"
+              d="M 304 102 C 385 102, 435 136, 512 146"
+              fill="none"
+              stroke="rgba(255, 255, 255, 0.5)"
+              stroke-width="1.5"
+              vector-effect="non-scaling-stroke"
+            />
+            <circle class="connector-dot" cx="512" cy="146" r="4.5" fill="#fbbf24" />
+
+            <!-- Bottom Left Card -> Lower Tower -->
+            <path
+              class="connector-path"
+              d="M 304 328 C 385 328, 430 278, 496 266"
+              fill="none"
+              stroke="rgba(255, 255, 255, 0.5)"
+              stroke-width="1.5"
+              vector-effect="non-scaling-stroke"
+            />
+            <circle class="connector-dot" cx="496" cy="266" r="4.5" fill="#34d399" />
+
+            <!-- Top Right Card -> Upper Tower -->
+            <path
+              class="connector-path"
+              d="M 776 102 C 695 102, 645 136, 568 146"
+              fill="none"
+              stroke="rgba(255, 255, 255, 0.5)"
+              stroke-width="1.5"
+              vector-effect="non-scaling-stroke"
+            />
+            <circle class="connector-dot" cx="568" cy="146" r="4.5" fill="#60a5fa" />
+
+            <!-- Bottom Right Card -> Lower Tower -->
+            <path
+              class="connector-path"
+              d="M 776 328 C 695 328, 650 278, 584 266"
+              fill="none"
+              stroke="rgba(255, 255, 255, 0.5)"
+              stroke-width="1.5"
+              vector-effect="non-scaling-stroke"
+            />
+            <circle class="connector-dot" cx="584" cy="266" r="4.5" fill="#fb923c" />
+          </svg>
+
+          <div class="features-grid">
+            <div class="features-col">
+              <button type="button" class="feature-card reveal reveal-left" style="--reveal-delay: 0ms" data-modal="packages">
+                <div class="feature-label-row">
+                  <span class="feature-icon-badge icon-gold" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                  </span>
+                  <span class="feature-label">Hand-Picked Stays</span>
+                </div>
+                <h3 class="feature-headline">Boutique Hotels Chosen for Location &amp; Charm</h3>
+                <p class="feature-description">
+                  Walkable central neighborhoods vetted firsthand by our travel advisors.
+                </p>
+              </button>
+
+              <button type="button" class="feature-card reveal reveal-left" style="--reveal-delay: 160ms" data-modal="plan-trip">
+                <div class="feature-label-row">
+                  <span class="feature-icon-badge icon-emerald" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+                      <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+                    </svg>
+                  </span>
+                  <span class="feature-label">Honest Pricing</span>
+                </div>
+                <h3 class="feature-headline">Clear Itemized Quotes with Zero Hidden Fees</h3>
+                <p class="feature-description">
+                  Straightforward rates for stays, rail, and transfers before you book.
+                </p>
+              </button>
+            </div>
+
+            <!-- Center Tower Light-Up & Beam Sweep Overlay -->
+            <div aria-hidden="true" class="features-center-window">
+              <div class="tower-glow"></div>
+              <div class="tower-beam"></div>
+            </div>
+
+            <div class="features-col">
+              <button type="button" class="feature-card reveal reveal-right" style="--reveal-delay: 90ms" data-modal="services">
+                <div class="feature-label-row">
+                  <span class="feature-icon-badge icon-sky" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M8 2v4" />
+                      <path d="M16 2v4" />
+                      <rect width="18" height="18" x="3" y="4" rx="2" />
+                      <path d="M3 10h18" />
+                      <path d="m9 16 2 2 4-4" />
+                    </svg>
+                  </span>
+                  <span class="feature-label">Effortless Logistics</span>
+                </div>
+                <h3 class="feature-headline">Trains, Transfers &amp; Tickets Timed to You</h3>
+                <p class="feature-description">
+                  Seamless connections across every city without rushed mornings or guesswork.
+                </p>
+              </button>
+
+              <button type="button" class="feature-card reveal reveal-right" style="--reveal-delay: 250ms" data-modal="whatsapp">
+                <div class="feature-label-row">
+                  <span class="feature-icon-badge icon-amber" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" />
+                    </svg>
+                  </span>
+                  <span class="feature-label">Friendly Support</span>
+                </div>
+                <h3 class="feature-headline">Real Advisors Here Until You Return Home</h3>
+                <p class="feature-description">
+                  Direct WhatsApp and phone assistance whenever plans shift on the road.
+                </p>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PLACEHOLDER: replace sample stats numbers below with real company figures -->
+        <div class="features-footer-bar reveal reveal-up" style="--reveal-delay: 180ms">
+          <div class="features-stats">
+            <div class="features-stat-block">
+              <span class="features-stat-num">100%</span>
+              <span class="features-stat-lbl">Tailored Itineraries</span>
+            </div>
+            <div class="features-stat-block">
+              <span class="features-stat-num">₹0</span>
+              <span class="features-stat-lbl">Hidden Planning Fees</span>
+            </div>
+            <div class="features-stat-block">
+              <span class="features-stat-num">24/7</span>
+              <span class="features-stat-lbl">Live Advisor Support</span>
+            </div>
           </div>
 
-          <!-- Center Column: Open Viewport Framing Eiffel Tower in Scroll Animation -->
-          <div aria-hidden="true" class="features-center-window"></div>
+          <button type="button" class="btn-cta-primary features-footer-cta" data-modal="plan-trip">
+            <span>Plan My Trip</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </section>
 
-          <!-- Right Column: 2 Stacked Banner-Style Cards -->
-          <div class="features-col">
-            <button type="button" class="feature-card reveal reveal-right" style="--reveal-delay: 80ms" data-modal="services">
-              <div class="feature-label-row">
-                <svg
-                  viewBox="0 0 24 24"
-                  width="16"
-                  height="16"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M8 2v4" />
-                  <path d="M16 2v4" />
-                  <rect width="18" height="18" x="3" y="4" rx="2" />
-                  <path d="M3 10h18" />
-                  <path d="m9 16 2 2 4-4" />
-                </svg>
-                <span class="feature-label">Effortless Logistics</span>
-              </div>
-              <h3 class="feature-headline">Trains, Transfers &amp; Tickets Timed to You</h3>
-              <p class="feature-description">
-                Seamless connections across every city without rushed mornings or guesswork.
-              </p>
-            </button>
-
-            <button type="button" class="feature-card reveal reveal-right" style="--reveal-delay: 220ms" data-modal="whatsapp">
-              <div class="feature-label-row">
-                <svg
-                  viewBox="0 0 24 24"
-                  width="16"
-                  height="16"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"
-                  />
-                </svg>
-                <span class="feature-label">Friendly Support</span>
-              </div>
-              <h3 class="feature-headline">Real Advisors Here Until You Return Home</h3>
-              <p class="feature-description">
-                Direct WhatsApp and phone assistance whenever plans shift on the road.
-              </p>
-            </button>
+      <!-- SECTION 6: INLINE CUSTOM QUOTE FORM -->
+      <section id="quote-section" aria-label="Request a Custom Trip Quote" class="quote-section" data-reveal-section>
+        <div class="quote-shell reveal reveal-up" style="--reveal-delay: 60ms">
+          <div class="quote-info">
+            <span class="section-eyebrow">Free Itinerary Proposal</span>
+            <h2 class="quote-section-title">Request Your Custom Quote</h2>
+            <p class="quote-section-copy">
+              Share your destination, dates, and travel style. A dedicated trip specialist will send a
+              day-by-day route and itemized price breakdown in INR within 2 hours.
+            </p>
+            <ul class="quote-highlights">
+              <li>Zero agency planning fees on custom proposals</li>
+              <li>Flexible hotel &amp; rail combinations tailored to your budget</li>
+              <li>24/7 live WhatsApp support from departure to return</li>
+            </ul>
           </div>
+
+          <form id="inline-quote-form" class="inline-quote-form" novalidate>
+            <div class="inline-form-grid">
+              <div>
+                <label for="inline-name" class="form-label">Full Name</label>
+                <input
+                  id="inline-name"
+                  type="text"
+                  class="form-input"
+                  placeholder="Aarav Mehta"
+                />
+              </div>
+              <div>
+                <label for="inline-contact" class="form-label">Email or WhatsApp</label>
+                <input
+                  id="inline-contact"
+                  type="text"
+                  class="form-input"
+                  placeholder="aarav@example.com or +91 98..."
+                />
+              </div>
+              <div>
+                <label for="inline-destination" class="form-label">Destination</label>
+                <select id="inline-destination" class="form-input">
+                  <option value="Paris &amp; Provence">Paris &amp; Provence (from ₹1,45,000)</option>
+                  <option value="Swiss Alps &amp; Lake Como">Swiss Alps &amp; Lake Como (from ₹1,89,000)</option>
+                  <option value="Amalfi Coast &amp; Rome">Amalfi Coast &amp; Rome (from ₹1,68,000)</option>
+                  <option value="Santorini &amp; Athens">Santorini &amp; Athens</option>
+                  <option value="Barcelona &amp; Madrid">Barcelona &amp; Madrid</option>
+                  <option value="Prague &amp; Vienna">Prague &amp; Vienna</option>
+                  <option value="Amsterdam &amp; Brussels">Amsterdam &amp; Brussels</option>
+                  <option value="Iceland Northern Lights">Iceland Northern Lights</option>
+                  <option value="Istanbul &amp; Cappadocia">Istanbul &amp; Cappadocia</option>
+                  <option value="Custom Multi-City Europe">Custom Multi-City Europe</option>
+                </select>
+              </div>
+              <div>
+                <label for="inline-travelers" class="form-label">Travelers &amp; Month</label>
+                <input
+                  id="inline-travelers"
+                  type="text"
+                  class="form-input"
+                  placeholder="2 adults · May 2027"
+                />
+              </div>
+            </div>
+
+            <p id="inline-form-error" class="form-error" hidden></p>
+            <div id="inline-form-success" class="inline-form-success" hidden></div>
+
+            <div class="inline-form-footer">
+              <button type="submit" class="btn-cta-primary">
+                <span>Get My Custom Quote</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </form>
         </div>
       </section>
     </main>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <button
+      type="button"
+      class="floating-whatsapp"
+      data-modal="whatsapp"
+      aria-label="Chat on WhatsApp"
+    >
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+      </svg>
+      <span class="floating-whatsapp-label">WhatsApp</span>
+    </button>
 
     <!-- BANNER MODAL -->
     <div id="banner-modal" class="modal-backdrop" role="dialog" aria-modal="true" hidden>
@@ -594,17 +752,7 @@
         <div class="modal-header">
           <h2 id="modal-title" class="modal-title"></h2>
           <button type="button" id="modal-close-btn" class="modal-close-btn" aria-label="Close dialog">
-            <svg
-              viewBox="0 0 24 24"
-              width="16"
-              height="16"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M18 6 6 18" />
               <path d="m6 6 12 12" />
             </svg>
@@ -614,6 +762,7 @@
       </div>
     </div>
 
+    <script src="destinations.js"></script>
     <script src="app.js"></script>
   </body>
 </html>
