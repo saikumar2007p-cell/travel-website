@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paris Travel — Travel Better with Paris Travel</title>
+    <meta
+      name="description"
+      content="Hand-planned trips, honest prices and friendly support from the first call to the day you return home."
+    />
+    <meta property="og:title" content="Paris Travel — Travel Better with Paris Travel" />
+    <meta
+      property="og:description"
+      content="Hand-planned trips, honest prices and friendly support from the first call to the day you return home."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Playfair+Display:ital,wght@1,400;1,500;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Fixed 300-frame Scroll Animation Canvas -->
+    <canvas id="frame-canvas"></canvas>
+    <div class="canvas-scrim" aria-hidden="true"></div>
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Scrollable Website Layout Overlaid on the Animation -->
+    <main class="page-shell">
+      <!-- SECTION 1: PARIS TRAVEL HERO BANNER -->
+      <div class="hero-stage">
+        <section aria-label="Paris Travel Hero Banner" class="hero-frame">
+          <div class="hero-top-group">
+            <!-- Top Navigation Pill -->
+            <header class="site-header hero-anim" style="--hero-delay: 40ms">
+              <a href="#home" data-nav-label="Home" data-modal="" class="brand-link">
+                <svg viewBox="0 0 28 28" class="brand-logo-svg" fill="none" aria-hidden="true">
+                  <circle cx="14" cy="14" r="12" fill="#FFFFFF" />
+                  <path d="M2 14H26" stroke="#000000" stroke-width="2" />
+                  <path d="M14 2V26" stroke="#000000" stroke-width="2" />
+                  <ellipse cx="14" cy="14" rx="5.5" ry="12" stroke="#000000" stroke-width="1.8" />
+                  <path d="M4.2 8.5H23.8" stroke="#000000" stroke-width="1.6" />
+                  <path d="M4.2 19.5H23.8" stroke="#000000" stroke-width="1.6" />
+                </svg>
+                <span class="brand-wordmark">PARIS TRAVEL</span>
+              </a>
+
+              <nav aria-label="Primary Navigation" class="primary-nav">
+                <button type="button" class="nav-btn is-active" data-nav-label="Home" data-modal="">
+                  Home
+                </button>
+                <button type="button" class="nav-btn" data-nav-label="About us" data-modal="about">
+                  About us
+                </button>
+                <button type="button" class="nav-btn" data-nav-label="Packages" data-modal="packages">
+                  Packages
+                </button>
+                <button type="button" class="nav-btn" data-nav-label="Services" data-modal="services">
+                  Services
+                </button>
+                <button type="button" class="nav-btn" data-nav-label="Blog" data-modal="blog">
+                  Blog
+                </button>
+              </nav>
+
+              <div class="header-actions">
+                <button type="button" class="btn-get-started" data-modal="plan-trip">
+                  Get started
+                </button>
+                <button
+                  type="button"
+                  id="mobile-menu-btn"
+                  class="btn-mobile-menu"
+                  aria-label="Open menu"
+                >
+                  <svg
+                    id="icon-menu"
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <line x1="4" x2="20" y1="12" y2="12" />
+                    <line x1="4" x2="20" y1="6" y2="6" />
+                    <line x1="4" x2="20" y1="18" y2="18" />
+                  </svg>
+                  <svg
+                    id="icon-close"
+                    style="display: none"
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M18 6 6 18" />
+                    <path d="m6 6 12 12" />
+                  </svg>
+                </button>
+              </div>
+            </header>
+
+            <!-- Mobile Navigation Dropdown -->
+            <nav id="mobile-nav" aria-label="Mobile Navigation" class="mobile-nav" hidden>
+              <button
+                type="button"
+                class="mobile-nav-btn is-active"
+                data-nav-label="Home"
+                data-modal=""
+              >
+                Home
+              </button>
+              <button type="button" class="mobile-nav-btn" data-nav-label="About us" data-modal="about">
+                About us
+              </button>
+              <button
+                type="button"
+                class="mobile-nav-btn"
+                data-nav-label="Packages"
+                data-modal="packages"
+              >
+                Packages
+              </button>
+              <button
+                type="button"
+                class="mobile-nav-btn"
+                data-nav-label="Services"
+                data-modal="services"
+              >
+                Services
+              </button>
+              <button type="button" class="mobile-nav-btn" data-nav-label="Blog" data-modal="blog">
+                Blog
+              </button>
+            </nav>
+
+            <!-- Giant Full-Width "PARIS" Display Wordmark -->
+            <div class="paris-display-wrap hero-anim hero-anim-scale" style="--hero-delay: 140ms" aria-hidden="true">
+              <svg
+                viewBox="0 0 1160 190"
+                class="paris-display-svg"
+                role="img"
+                aria-label="PARIS"
+              >
+                <text
+                  x="580"
+                  y="168"
+                  text-anchor="middle"
+                  fill="#FFFFFF"
+                  font-family="'DM Sans', sans-serif"
+                  font-weight="800"
+                  font-size="218"
+                  textLength="1115"
+                  lengthAdjust="spacing"
+                >
+                  PARIS
+                </text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Lower Hero Area: Leaves Center Window Open for Airplane Frame -->
+          <div class="hero-lower">
+            <!-- Bottom Left Column -->
+            <div class="hero-left">
+              <h1 class="hero-headline hero-anim" style="--hero-delay: 240ms">
+                Travel
+                <br />
+                Better with
+                <br />
+                Paris Travel
+              </h1>
+
+              <p class="hero-subtext hero-anim" style="--hero-delay: 340ms">
+                Hand-planned trips, honest prices and friendly support from the first call to the day
+                you return home.
+              </p>
+
+              <div class="hero-ctas hero-anim" style="--hero-delay: 430ms">
+                <button type="button" class="btn-cta-primary" data-modal="plan-trip">
+                  <span>Plan My Trip</span>
+                </button>
+
+                <button type="button" class="btn-cta-secondary" data-modal="whatsapp">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                  </svg>
+                  <span>Chat on WhatsApp</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Bottom Right Column -->
+            <div class="hero-right">
+              <div class="hero-card-grid">
+                <button type="button" class="glass-mini-card hero-anim" style="--hero-delay: 300ms" data-modal="packages">
+                  <div class="mini-card-label-row">
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="16"
+                      height="16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M6 20h0a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h0"
+                      />
+                      <path d="M8 18V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v14" />
+                      <path d="M10 20h4" />
+                      <circle cx="16" cy="20" r="2" />
+                      <circle cx="8" cy="20" r="2" />
+                    </svg>
+                    <span class="mini-card-label">Holiday Packages</span>
+                  </div>
+                  <span class="mini-card-title">Your Dream Holiday, Planned for You</span>
+                </button>
+
+                <button type="button" class="glass-mini-card hero-anim" style="--hero-delay: 380ms" data-modal="custom-trips">
+                  <div class="mini-card-label-row">
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="16"
+                      height="16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"
+                      />
+                      <circle cx="12" cy="12" r="10" />
+                    </svg>
+                    <span class="mini-card-label">Custom Trips</span>
+                  </div>
+                  <span class="mini-card-title">Tell Us Where, We'll Plan the Rest</span>
+                </button>
+              </div>
+
+              <!-- Social Proof Pill Bar -->
+              <button type="button" class="social-proof-pill hero-anim" style="--hero-delay: 460ms" data-modal="about">
+                <div class="avatar-stack">
+                  <div class="avatar-circle">
+                    <img
+                      src="assets/images/avatar_user_1_1796626789748.jpg"
+                      alt="Paris Travel guest portrait"
+                      data-initials="JM"
+                      referrerpolicy="no-referrer"
+                    />
+                  </div>
+                  <div class="avatar-circle">
+                    <img
+                      src="assets/images/avatar_user_2_1796626792464.jpg"
+                      alt="Paris Travel customer portrait"
+                      data-initials="PR"
+                      referrerpolicy="no-referrer"
+                    />
+                  </div>
+                  <div class="avatar-circle">
+                    <img
+                      src="assets/images/avatar_user_3_1796626790911.jpg"
+                      alt="Paris Travel family traveler portrait"
+                      data-initials="CL"
+                      referrerpolicy="no-referrer"
+                    />
+                  </div>
+                  <div class="avatar-circle">
+                    <img
+                      src="assets/images/avatar_user_4_1796626791701.jpg"
+                      alt="Paris Travel explorer portrait"
+                      data-initials="DK"
+                      referrerpolicy="no-referrer"
+                    />
+                  </div>
+                  <div class="avatar-circle">
+                    <img
+                      src="assets/images/avatar_user_5_1796626793373.jpg"
+                      alt="Paris Travel worldwide traveler portrait"
+                      data-initials="NA"
+                      referrerpolicy="no-referrer"
+                    />
+                  </div>
+                </div>
+
+                <div class="rating-col">
+                  <div class="stars-row" aria-label="5 out of 5 stars">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="#FACC15" stroke="#FACC15" stroke-width="1.5" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="#FACC15" stroke="#FACC15" stroke-width="1.5" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="#FACC15" stroke="#FACC15" stroke-width="1.5" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="#FACC15" stroke="#FACC15" stroke-width="1.5" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="#FACC15" stroke="#FACC15" stroke-width="1.5" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                  </div>
+                  <span class="rating-text">10K+ Worldwide Travelers</span>
+                </div>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- SECTION 2: TRUSTED TRAVEL PARTNERS -->
+      <section aria-label="Trusted Travel Partners" class="partners-section" data-reveal-section>
+        <h2 class="partners-headline reveal reveal-blur" style="--reveal-delay: 0ms">
+          Trusted Travel Partners for Every Step of Your Journey
+        </h2>
+
+        <p class="partners-subtext reveal reveal-up" style="--reveal-delay: 110ms">
+          We work directly with Europe's finest airlines, boutique hotels, and scenic rail networks to
+          bring you hand-planned itineraries, honest pricing, and seamless care from start to finish.
+        </p>
+
+        <div class="partners-logos-wrap reveal reveal-up" style="--reveal-delay: 190ms">
+          <ul class="partners-grid">
+            <li class="partner-item reveal reveal-scale" style="--reveal-delay: 240ms">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+                <path
+                  d="M3 16.5L21 7.5L14.5 18.5L11.5 13.5L3 16.5Z"
+                  stroke="#FFFFFF"
+                  stroke-width="1.75"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span class="partner-name">LUMIÈRE AIR</span>
+            </li>
+
+            <li class="partner-item reveal reveal-scale" style="--reveal-delay: 300ms">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+                <rect x="4" y="4" width="16" height="16" rx="2.5" stroke="#FFFFFF" stroke-width="1.75" />
+                <path d="M9 12H15M12 9V15" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round" />
+              </svg>
+              <span class="partner-name">BELMONT HOTELS</span>
+            </li>
+
+            <li class="partner-item reveal reveal-scale" style="--reveal-delay: 360ms">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+                <path
+                  d="M4 15H20M6 10H18L20 15H4L6 10Z"
+                  stroke="#FFFFFF"
+                  stroke-width="1.75"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M8 18L6.5 20M16 18L17.5 20"
+                  stroke="#FFFFFF"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <span class="partner-name">EUROLINE RAIL</span>
+            </li>
+
+            <li class="partner-item reveal reveal-scale" style="--reveal-delay: 420ms">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="8" stroke="#FFFFFF" stroke-width="1.75" />
+                <path d="M4.5 14C7.5 11.5 16.5 11.5 19.5 14" stroke="#FFFFFF" stroke-width="1.75" />
+              </svg>
+              <span class="partner-name">RIVIERA STAYS</span>
+            </li>
+
+            <li class="partner-item reveal reveal-scale" style="--reveal-delay: 480ms">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+                <path
+                  d="M12 3L20 12L12 21L4 12L12 3Z"
+                  stroke="#FFFFFF"
+                  stroke-width="1.75"
+                  stroke-linejoin="round"
+                />
+                <circle cx="12" cy="12" r="2.2" fill="#FFFFFF" />
+              </svg>
+            <span class="partner-name">ATELIER VOYAGE</span>
+            </li>
+
+            <li class="partner-item reveal reveal-scale" style="--reveal-delay: 540ms">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+                <path
+                  d="M3 18L9.5 7L14 14L17 10L21 18H3Z"
+                  stroke="#FFFFFF"
+                  stroke-width="1.75"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span class="partner-name">ALPEN EXPRESS</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SECTION 3: TRAVELER STORIES -->
+      <section aria-label="Traveler Stories" class="testimonials-section" data-reveal-section>
+        <div class="testimonials-topbar">
+          <div role="tablist" aria-label="Select traveler story" class="story-tablist reveal reveal-up" style="--reveal-delay: 0ms">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              class="story-tab is-active"
+              data-story-id="paris-provence"
+            >
+              PARIS &amp; PROVENCE
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              class="story-tab"
+              data-story-id="swiss-como"
+            >
+              SWISS ALPS &amp; COMO
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              class="story-tab"
+              data-story-id="amalfi-rome"
+            >
+              AMALFI &amp; ROME
+            </button>
+          </div>
+
+          <p class="testimonials-summary reveal reveal-up" style="--reveal-delay: 110ms">
+            Real itineraries and transparent savings shared by travelers who explored Europe with Paris
+            Travel.
+          </p>
+        </div>
+
+        <div class="testimonials-grid">
+          <div id="story-portrait-wrap" class="portrait-card reveal reveal-left" style="--reveal-delay: 160ms"></div>
+
+          <div class="quote-card reveal reveal-right" style="--reveal-delay: 220ms">
+            <blockquote id="story-quote" class="story-quote"></blockquote>
+
+            <div id="story-metrics" class="story-metrics"></div>
+
+            <div class="story-attribution">
+              <div id="story-author" class="story-author"></div>
+              <div id="story-meta" class="story-meta"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: WHY TRAVEL WITH PARIS TRAVEL (Split Cards Framing Eiffel Tower) -->
+      <section aria-label="Why Travel with Paris Travel" class="features-section" data-reveal-section>
+        <div class="features-grid">
+          <!-- Left Column: 2 Stacked Banner-Style Cards -->
+          <div class="features-col">
+            <button type="button" class="feature-card reveal reveal-left" style="--reveal-delay: 0ms" data-modal="packages">
+              <div class="feature-label-row">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
+                  />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span class="feature-label">Hand-Picked Stays</span>
+              </div>
+              <h3 class="feature-headline">Boutique Hotels Chosen for Location &amp; Charm</h3>
+              <p class="feature-description">
+                Walkable central neighborhoods vetted firsthand by our Paris Travel advisors.
+              </p>
+            </button>
+
+            <button type="button" class="feature-card reveal reveal-left" style="--reveal-delay: 140ms" data-modal="plan-trip">
+              <div class="feature-label-row">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"
+                  />
+                  <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+                </svg>
+                <span class="feature-label">Honest Pricing</span>
+              </div>
+              <h3 class="feature-headline">Clear Itemized Quotes with Zero Hidden Fees</h3>
+              <p class="feature-description">
+                Straightforward rates for stays, rail, and transfers before you book.
+              </p>
+            </button>
+          </div>
+
+          <!-- Center Column: Open Viewport Framing Eiffel Tower in Scroll Animation -->
+          <div aria-hidden="true" class="features-center-window"></div>
+
+          <!-- Right Column: 2 Stacked Banner-Style Cards -->
+          <div class="features-col">
+            <button type="button" class="feature-card reveal reveal-right" style="--reveal-delay: 80ms" data-modal="services">
+              <div class="feature-label-row">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M8 2v4" />
+                  <path d="M16 2v4" />
+                  <rect width="18" height="18" x="3" y="4" rx="2" />
+                  <path d="M3 10h18" />
+                  <path d="m9 16 2 2 4-4" />
+                </svg>
+                <span class="feature-label">Effortless Logistics</span>
+              </div>
+              <h3 class="feature-headline">Trains, Transfers &amp; Tickets Timed to You</h3>
+              <p class="feature-description">
+                Seamless connections across every city without rushed mornings or guesswork.
+              </p>
+            </button>
+
+            <button type="button" class="feature-card reveal reveal-right" style="--reveal-delay: 220ms" data-modal="whatsapp">
+              <div class="feature-label-row">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"
+                  />
+                </svg>
+                <span class="feature-label">Friendly Support</span>
+              </div>
+              <h3 class="feature-headline">Real Advisors Here Until You Return Home</h3>
+              <p class="feature-description">
+                Direct WhatsApp and phone assistance whenever plans shift on the road.
+              </p>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- BANNER MODAL -->
+    <div id="banner-modal" class="modal-backdrop" role="dialog" aria-modal="true" hidden>
+      <div id="modal-panel" class="modal-panel">
+        <div class="modal-header">
+          <h2 id="modal-title" class="modal-title"></h2>
+          <button type="button" id="modal-close-btn" class="modal-close-btn" aria-label="Close dialog">
+            <svg
+              viewBox="0 0 24 24"
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
