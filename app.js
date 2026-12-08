@@ -1,5 +1,45 @@
 (() => {
   /* =========================================================
+     0. CONTACT CONFIG (Phone number & email settings)
+     ========================================================= */
+  const CONTACT_CONFIG = {
+    whatsappNumber: "916303736452",
+    whatsappDefaultMessage: "Hi, I visited your website and would like to connect.",
+    emailAddress: "saikumar2007p@gmail.com",
+    emailSubject: "Website Inquiry",
+    emailBody: "Hi, I visited your website and would like to connect.",
+  };
+
+  function buildWhatsAppUrl(message = CONTACT_CONFIG.whatsappDefaultMessage) {
+    return `https://wa.me/${CONTACT_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+  }
+
+  function buildMailtoUrl(
+    subject = CONTACT_CONFIG.emailSubject,
+    body = CONTACT_CONFIG.emailBody
+  ) {
+    return `mailto:${CONTACT_CONFIG.emailAddress}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
+  }
+
+  document.querySelectorAll("[data-whatsapp-link]").forEach((link) => {
+    link.setAttribute("href", buildWhatsAppUrl());
+    link.setAttribute("target", "_blank");
+    link.setAttribute("rel", "noopener noreferrer");
+    if (!link.getAttribute("aria-label")) {
+      link.setAttribute("aria-label", "Chat on WhatsApp");
+    }
+  });
+
+  document.querySelectorAll("[data-email-link]").forEach((link) => {
+    link.setAttribute("href", buildMailtoUrl());
+    if (!link.getAttribute("aria-label")) {
+      link.setAttribute("aria-label", "Send an email");
+    }
+  });
+
+  /* =========================================================
      1. LIGHTWEIGHT SCROLL-LINKED CANVAS FRAME ANIMATION
      ========================================================= */
   const FRAME_COUNT = 300;
@@ -228,38 +268,182 @@
   /* =========================================================
      2. HERO WINDOW DESTINATION CYCLE & MOUSE PARALLAX
      ========================================================= */
-  const WINDOW_LABELS = [
-    "Sunrise Over Paris",
-    "Swiss Alps & Lake Como",
-    "Amalfi Coast & Rome",
-  ];
-  const windowSlides = document.querySelectorAll("[data-window-slide]");
+  const destinationsList = Array.isArray(window.DESTINATIONS) ? window.DESTINATIONS : [];
+  const windowPortal = document.getElementById("hero-window-portal");
+  const windowGlass = document.getElementById("window-glass");
+  const windowSlots = [
+    document.getElementById("window-img-a"),
+    document.getElementById("window-img-b"),
+  ].filter(Boolean);
   const windowLabelEl = document.getElementById("window-dest-label");
-  let activeWindowSlide = 0;
+  const ROTATION_MS = 3000;
+  const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  function showWindowSlide(index) {
-    const safeIdx = ((index % WINDOW_LABELS.length) + WINDOW_LABELS.length) % WINDOW_LABELS.length;
-    activeWindowSlide = safeIdx;
-    windowSlides.forEach((slide, idx) => {
-      slide.classList.toggle("is-active", idx === safeIdx);
+  let activeWindowIdx = 0;
+  let activeSlotIdx = 0;
+  let windowRotationTimer = null;
+  let windowLoadToken = 0;
+  const preloadedImagePromises = new Map();
+  const preloadedImageReady = new Map();
+
+  function preloadImage(src) {
+    if (!src) return Promise.resolve(false);
+    if (preloadedImagePromises.has(src)) {
+      return preloadedImagePromises.get(src);
+    }
+    const promise = new Promise((resolve) => {
+      const loader = new Image();
+      loader.onload = () => {
+        preloadedImageReady.set(src, true);
+        resolve(true);
+      };
+      loader.onerror = () => {
+        preloadedImageReady.set(src, false);
+        resolve(false);
+      };
+      loader.src = src;
+      if (loader.complete) {
+        const ok = loader.naturalWidth > 0;
+        preloadedImageReady.set(src, ok);
+        resolve(ok);
+      }
     });
+    preloadedImagePromises.set(src, promise);
+    return promise;
+  }
+
+  function preloadDestinationImage(index) {
+    if (destinationsList.length === 0) return;
+    const safeIdx = ((index % destinationsList.length) + destinationsList.length) % destinationsList.length;
+    const nextDest = destinationsList[safeIdx];
+    if (!nextDest || !nextDest.image) return;
+    preloadImage(nextDest.image);
+  }
+
+  function setWindowFallback(isFallback, labelText) {
+    if (windowGlass) {
+      windowGlass.classList.toggle("is-fallback", isFallback);
+    }
+    if (isFallback) {
+      windowSlots.forEach((slot) => slot.classList.remove("is-active"));
+    }
     if (windowLabelEl) {
-      windowLabelEl.textContent = WINDOW_LABELS[safeIdx];
+      windowLabelEl.textContent = labelText;
     }
   }
 
-  if (windowSlides.length > 0) {
-    setInterval(() => {
-      if (window.scrollY < window.innerHeight * 0.85) {
-        showWindowSlide(activeWindowSlide + 1);
+  function showWindowDestination(index, skippedCount = 0) {
+    if (destinationsList.length === 0 || windowSlots.length === 0) {
+      console.warn("[Paris Travel] No destinations found in window.DESTINATIONS for hero preview.");
+      setWindowFallback(true, "Destinations unavailable");
+      return;
+    }
+
+    const total = destinationsList.length;
+    if (skippedCount >= total) {
+      console.warn("[Paris Travel] All hero destination preview images failed to load.");
+      setWindowFallback(true, "Preview unavailable");
+      return;
+    }
+
+    const safeIdx = ((index % total) + total) % total;
+    const dest = destinationsList[safeIdx];
+    activeWindowIdx = safeIdx;
+
+    if (!dest || !dest.image) {
+      console.warn(`[Paris Travel] Missing image path for hero destination "${dest && dest.name ? dest.name : safeIdx}"; skipping.`);
+      showWindowDestination(safeIdx + 1, skippedCount + 1);
+      return;
+    }
+
+    const token = ++windowLoadToken;
+    const currentSlot = windowSlots[activeSlotIdx];
+    const currentSrc = currentSlot ? currentSlot.getAttribute("src") : "";
+    const isAlreadyShowing = Boolean(currentSrc === dest.image && currentSlot.classList.contains("is-active"));
+    const nextSlotIdx = isAlreadyShowing
+      ? activeSlotIdx
+      : windowSlots.length > 1
+        ? 1 - activeSlotIdx
+        : 0;
+    const targetSlot = windowSlots[nextSlotIdx];
+
+    const commitSlide = () => {
+      if (token !== windowLoadToken) return;
+      targetSlot.onerror = null;
+      if (targetSlot.getAttribute("src") !== dest.image) {
+        targetSlot.src = dest.image;
       }
-    }, 3800);
+      targetSlot.alt = dest.alt || dest.name || "Destination preview";
+      setWindowFallback(false, dest.name || "");
+      if (currentSlot && currentSlot !== targetSlot) {
+        currentSlot.classList.remove("is-active");
+      }
+      targetSlot.classList.add("is-active");
+      activeSlotIdx = nextSlotIdx;
+      preloadDestinationImage(safeIdx + 1);
+    };
+
+    const skipFailed = () => {
+      if (token !== windowLoadToken) return;
+      console.warn(`[Paris Travel] Failed to load hero preview image "${dest.image}" for "${dest.name || safeIdx}"; skipping.`);
+      showWindowDestination(safeIdx + 1, skippedCount + 1);
+    };
+
+    if (isAlreadyShowing && (!currentSlot.complete || currentSlot.naturalWidth > 0)) {
+      commitSlide();
+      return;
+    }
+
+    if (preloadedImageReady.get(dest.image) === true) {
+      commitSlide();
+      return;
+    }
+
+    preloadImage(dest.image).then((ok) => {
+      if (ok) {
+        commitSlide();
+      } else {
+        skipFailed();
+      }
+    });
   }
+
+  function stopWindowRotation() {
+    if (windowRotationTimer !== null) {
+      window.clearInterval(windowRotationTimer);
+      windowRotationTimer = null;
+    }
+  }
+
+  function startWindowRotation() {
+    stopWindowRotation();
+    if (destinationsList.length <= 1 || document.visibilityState === "hidden") {
+      return;
+    }
+    windowRotationTimer = window.setInterval(() => {
+      if (document.visibilityState !== "hidden") {
+        showWindowDestination(activeWindowIdx + 1);
+      }
+    }, ROTATION_MS);
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") {
+      stopWindowRotation();
+    } else {
+      startWindowRotation();
+    }
+  });
+
+  window.addEventListener("pagehide", stopWindowRotation);
+  window.addEventListener("beforeunload", stopWindowRotation);
+
+  showWindowDestination(0);
+  startWindowRotation();
 
   const heroFrame = document.getElementById("hero-frame");
   const parisDisplay = document.getElementById("paris-display");
-  const windowPortal = document.getElementById("hero-window-portal");
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reducedMotion = reducedMotionQuery.matches;
   const supportsHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   if (heroFrame && parisDisplay && windowPortal && !reducedMotion && supportsHover) {
@@ -289,7 +473,6 @@
   const inlineDestinationSelect = document.getElementById("inline-destination");
   const inlineNameInput = document.getElementById("inline-name");
   const quoteSection = document.getElementById("quote-section");
-  const destinationsList = Array.isArray(window.DESTINATIONS) ? window.DESTINATIONS : [];
 
   function formatInr(amount) {
     return `₹${Number(amount).toLocaleString("en-IN")}`;
@@ -330,13 +513,18 @@
       imgWrap.className = "dest-img-wrap";
 
       const img = document.createElement("img");
-      img.src = dest.image;
-      img.alt = dest.alt;
+      img.src = dest.image || "";
+      img.alt = dest.alt || dest.name;
       img.width = 1200;
       img.height = 900;
       img.loading = "lazy";
-      if (dest.external) {
-        img.referrerPolicy = "no-referrer";
+      img.addEventListener("error", () => {
+        console.warn(`[Paris Travel] Failed to load destination card image "${dest.image}" for "${dest.name}".`);
+        img.style.opacity = "0";
+      }, { once: true });
+      if (!dest.image) {
+        console.warn(`[Paris Travel] Missing image path for destination card "${dest.name}".`);
+        img.style.opacity = "0";
       }
 
       const overlay = document.createElement("div");
@@ -384,9 +572,10 @@
       const waMessage = `Hi Paris Travel, I'd like a quote for ${dest.name} (${durationText}, From ${formattedPrice} per person).`;
       const waLink = document.createElement("a");
       waLink.className = "dest-cta-btn";
-      waLink.href = `https://wa.me/?text=${encodeURIComponent(waMessage)}`;
+      waLink.href = buildWhatsAppUrl(waMessage);
       waLink.target = "_blank";
       waLink.rel = "noopener noreferrer";
+      waLink.setAttribute("aria-label", `Get quote on WhatsApp for ${dest.name}`);
       waLink.append(createWhatsAppIcon());
       const waText = document.createElement("span");
       waText.textContent = "Get quote on WhatsApp";
@@ -484,8 +673,7 @@
     {
       id: "paris-provence",
       tabLabel: "PARIS & PROVENCE",
-      portrait:
-        "https://res.cloudinary.com/dkcpmr7a4/image/upload/f_auto/q_auto/Screenshot_2026-12-07_134034.png",
+      portrait: "assets/destinations/paris.jpg",
       portraitAlt: "Eiffel Tower illuminated above the clouds at night in Paris",
       initials: "CL",
       quote:
@@ -501,7 +689,7 @@
     {
       id: "swiss-como",
       tabLabel: "SWISS ALPS & COMO",
-      portrait: "https://wallpaperaccess.com/full/1922532.jpg",
+      portrait: "assets/destinations/swiss-como.jpg",
       portraitAlt: "Colorful lakeside village along Lake Como in Italy",
       initials: "PS",
       quote:
@@ -517,8 +705,7 @@
     {
       id: "amalfi-rome",
       tabLabel: "AMALFI & ROME",
-      portrait:
-        "https://images.musement.com/cover/0002/49/positano-fotolia-75249551-subscription-l-jpg_header-148717.jpeg",
+      portrait: "assets/destinations/amalfi-rome.jpg",
       portraitAlt: "Positano coastal village along the Amalfi Coast in Italy",
       initials: "DB",
       quote:
@@ -600,7 +787,9 @@
     const img = document.createElement("img");
     img.src = story.portrait;
     img.alt = story.portraitAlt;
-    img.referrerPolicy = "no-referrer";
+    img.width = 1200;
+    img.height = 900;
+    img.loading = "lazy";
     if (animateSwap) {
       img.className = "story-animate";
     }
@@ -925,6 +1114,13 @@
         errorEl.textContent = "Please enter a valid email address.";
         errorEl.hidden = false;
         return;
+      }
+
+      if (section === "whatsapp") {
+        const waIntro = `Hi, I visited your website and would like to connect. Name: ${nameVal}${
+          destVal ? `, Destination: ${destVal}` : ""
+        }, WhatsApp: ${contactVal}.`;
+        window.open(buildWhatsAppUrl(waIntro), "_blank", "noopener,noreferrer");
       }
 
       const successBox = document.createElement("div");

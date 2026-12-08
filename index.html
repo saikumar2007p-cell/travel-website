@@ -15,6 +15,7 @@
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -34,18 +35,7 @@
       <!-- SECTION 1: HERO BANNER WITH LAYERED PARIS WORDMARK & SUNRISE DESTINATION WINDOW -->
       <div class="hero-stage">
         <section aria-label="Paris Travel Hero Banner" class="hero-frame" id="hero-frame">
-          <!-- Depth Layer 1: Giant Evenly Spaced PARIS Letters (Mouse Parallax) -->
-          <div class="paris-display-wrap hero-anim hero-anim-scale" style="--hero-delay: 120ms" aria-hidden="true">
-            <div id="paris-display" class="paris-display">
-              <span>P</span>
-              <span>A</span>
-              <span>R</span>
-              <span>I</span>
-              <span>S</span>
-            </div>
-          </div>
-
-          <!-- Depth Layer 2: Foreground Header & Content -->
+          <!-- Foreground Header & Centered PARIS Heading -->
           <div class="hero-top-group">
             <header class="site-header hero-anim" style="--hero-delay: 40ms">
               <a href="#hero-frame" data-nav-label="Home" data-modal="" class="brand-link">
@@ -142,6 +132,11 @@
                 Get Quote
               </a>
             </nav>
+
+            <!-- Centered Tightly-Spaced PARIS Wordmark Directly Below Navigation -->
+            <div class="paris-display-wrap hero-anim hero-anim-scale" style="--hero-delay: 120ms" aria-hidden="true">
+              <div id="paris-display" class="paris-display">PARIS</div>
+            </div>
           </div>
 
           <!-- Lower Hero Area -->
@@ -178,7 +173,14 @@
                   </svg>
                 </button>
 
-                <button type="button" class="btn-cta-secondary" data-modal="whatsapp">
+                <a
+                  class="btn-cta-secondary"
+                  href="https://wa.me/916303736452?text=Hi%2C%20I%20visited%20your%20website%20and%20would%20like%20to%20connect."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-whatsapp-link
+                  aria-label="Chat on WhatsApp"
+                >
                   <svg
                     viewBox="0 0 24 24"
                     width="16"
@@ -193,67 +195,46 @@
                     <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
                   </svg>
                   <span>Chat on WhatsApp</span>
-                </button>
+                </a>
               </div>
             </div>
 
-            <!-- Far Right Column: Sunrise Over Paris Circle + Rating/Avatar Bar Below -->
+            <!-- Far Right Column: Destination Preview Circle + Rating/Avatar Bar Below -->
             <div class="hero-right">
-              <div id="hero-window-portal" class="hero-window-portal hero-anim" style="--hero-delay: 300ms">
+              <div
+                id="hero-window-portal"
+                class="hero-window-portal hero-anim"
+                style="--hero-delay: 300ms"
+                role="region"
+                aria-roledescription="carousel"
+                aria-label="Featured destinations preview"
+              >
                 <div class="window-bezel">
-                  <div class="window-glass">
+                  <div id="window-glass" class="window-glass">
                     <div class="window-sunrise-glow"></div>
                     <img
-                      src="https://res.cloudinary.com/dkcpmr7a4/image/upload/f_auto/q_auto/Screenshot_2026-12-07_134034.png"
-                      alt="Sunrise Over Paris"
+                      id="window-img-a"
+                      src="assets/destinations/paris.jpg"
+                      alt="Illuminated Eiffel Tower rising through evening clouds in Paris"
                       class="window-dest-img is-active"
-                      data-window-slide="0"
-                      referrerpolicy="no-referrer"
+                      width="1200"
+                      height="900"
                     />
                     <img
-                      src="https://wallpaperaccess.com/full/1922532.jpg"
-                      alt="Swiss Alps and Lake Como"
+                      id="window-img-b"
+                      alt=""
                       class="window-dest-img"
-                      data-window-slide="1"
-                      referrerpolicy="no-referrer"
-                    />
-                    <img
-                      src="https://images.musement.com/cover/0002/49/positano-fotolia-75249551-subscription-l-jpg_header-148717.jpeg"
-                      alt="Amalfi Coast and Rome"
-                      class="window-dest-img"
-                      data-window-slide="2"
-                      referrerpolicy="no-referrer"
+                      width="1200"
+                      height="900"
                     />
                     <div class="window-warm-tint"></div>
                   </div>
                 </div>
-                <div class="window-dest-pill">
+                <div class="window-dest-pill" aria-live="polite" aria-atomic="true">
                   <span class="window-dest-dot" aria-hidden="true"></span>
-                  <span id="window-dest-label">Sunrise Over Paris</span>
+                  <span id="window-dest-label">Paris &amp; Provence</span>
                 </div>
               </div>
-
-              <!-- Social Proof Pill Bar -->
-              <button type="button" class="social-proof-pill hero-anim" style="--hero-delay: 420ms" data-modal="about">
-                <div class="avatar-stack">
-                  <div class="avatar-circle"><span class="avatar-fallback">JM</span></div>
-                  <div class="avatar-circle"><span class="avatar-fallback">PR</span></div>
-                  <div class="avatar-circle"><span class="avatar-fallback">CL</span></div>
-                  <div class="avatar-circle"><span class="avatar-fallback">DK</span></div>
-                  <div class="avatar-circle"><span class="avatar-fallback">NA</span></div>
-                </div>
-
-                <div class="rating-col">
-                  <div class="stars-row" aria-label="5 out of 5 stars">
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.5" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.5" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.5" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.5" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="#FBBF24" stroke="#FBBF24" stroke-width="1.5" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
-                  </div>
-                  <span class="rating-text">Hand-Planned · Direct Support</span>
-                </div>
-              </button>
             </div>
           </div>
         </section>
@@ -733,21 +714,38 @@
       </section>
     </main>
 
-    <!-- FLOATING WHATSAPP BUTTON -->
-    <button
-      type="button"
-      class="floating-whatsapp"
-      data-modal="whatsapp"
-      aria-label="Chat on WhatsApp"
-    >
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
-      </svg>
-      <span class="floating-whatsapp-label">WhatsApp</span>
-    </button>
+    <!-- FLOATING CONTACT BUTTONS (EMAIL & WHATSAPP) -->
+    <div class="floating-actions" role="region" aria-label="Quick contact">
+      <a
+        class="floating-email"
+        href="mailto:saikumar2007p@gmail.com?subject=Website%20Inquiry&body=Hi%2C%20I%20visited%20your%20website%20and%20would%20like%20to%20connect."
+        data-email-link
+        aria-label="Send an email"
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect width="20" height="16" x="2" y="4" rx="2" />
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+        </svg>
+        <span class="floating-contact-label">Email</span>
+      </a>
+
+      <a
+        class="floating-whatsapp"
+        href="https://wa.me/916303736452?text=Hi%2C%20I%20visited%20your%20website%20and%20would%20like%20to%20connect."
+        target="_blank"
+        rel="noopener noreferrer"
+        data-whatsapp-link
+        aria-label="Chat on WhatsApp"
+      >
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+        </svg>
+        <span class="floating-whatsapp-label">WhatsApp</span>
+      </a>
+    </div>
 
     <!-- BANNER MODAL -->
-    <div id="banner-modal" class="modal-backdrop" role="dialog" aria-modal="true" hidden>
+    <div id="banner-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
       <div id="modal-panel" class="modal-panel">
         <div class="modal-header">
           <h2 id="modal-title" class="modal-title"></h2>

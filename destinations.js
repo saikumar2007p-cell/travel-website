@@ -1,42 +1,41 @@
 // PLACEHOLDER PRICES - replace with real rates
-// Edit prices, durations, or descriptions here; cards and quote options update automatically.
+// Single shared source of truth for both the destination cards and the hero circle carousel.
 window.DESTINATIONS = [
   {
+    id: "paris-provence",
     name: "Paris & Provence",
     days: 7,
     nights: 6,
     priceInr: 145000,
-    image:
-      "https://res.cloudinary.com/dkcpmr7a4/image/upload/f_auto/q_auto/Screenshot_2026-12-07_134034.png",
-    alt: "Eiffel Tower rising above illuminated clouds at night in Paris",
+    image: "assets/destinations/paris.jpg",
+    alt: "Illuminated Eiffel Tower rising through evening clouds in Paris",
     description:
       "Central arrondissement hotels, Loire château day trips, and local culinary experiences.",
-    external: true,
   },
   {
+    id: "swiss-como",
     name: "Swiss Alps & Como",
     days: 8,
     nights: 7,
     priceInr: 195000,
-    image: "https://wallpaperaccess.com/full/1922532.jpg",
-    alt: "Colorful lakeside village and boats along Lake Como",
+    image: "assets/destinations/swiss-como.jpg",
+    alt: "Colorful waterfront village and boats along Lake Como below alpine slopes",
     description:
       "Panoramic alpine rail passes paired with waterfront stays and unhurried pacing.",
-    external: true,
   },
   {
+    id: "amalfi-rome",
     name: "Amalfi Coast & Rome",
     days: 8,
     nights: 7,
     priceInr: 175000,
-    image:
-      "https://images.musement.com/cover/0002/49/positano-fotolia-75249551-subscription-l-jpg_header-148717.jpeg",
-    alt: "Cliffside village of Positano along the Amalfi Coast",
+    image: "assets/destinations/amalfi-rome.jpg",
+    alt: "Cliffside pastel village and domed church in Positano along the Amalfi Coast",
     description:
       "Skip-the-line cultural visits in Rome followed by sunlit nights along the coast.",
-    external: true,
   },
   {
+    id: "santorini-athens",
     name: "Santorini & Athens",
     days: 7,
     nights: 6,
@@ -44,9 +43,9 @@ window.DESTINATIONS = [
     image: "assets/destinations/santorini.jpg",
     alt: "Whitewashed churches and blue domes in Oia, Santorini overlooking the Aegean Sea",
     description: "White villages and sunsets over the sea.",
-    external: false,
   },
   {
+    id: "barcelona-madrid",
     name: "Barcelona & Madrid",
     days: 7,
     nights: 6,
@@ -54,9 +53,9 @@ window.DESTINATIONS = [
     image: "assets/destinations/barcelona.jpg",
     alt: "Gaudí's Park Güell mosaic pavilion overlooking Barcelona and the Sagrada Família",
     description: "Gaudí, tapas, beaches and nightlife.",
-    external: false,
   },
   {
+    id: "prague-vienna",
     name: "Prague & Vienna",
     days: 7,
     nights: 6,
@@ -64,9 +63,9 @@ window.DESTINATIONS = [
     image: "assets/destinations/prague.jpg",
     alt: "Charles Bridge and the Old Town Bridge Tower across the Vltava River in Prague",
     description: "Fairytale old towns and classical music.",
-    external: false,
   },
   {
+    id: "amsterdam-brussels",
     name: "Amsterdam & Brussels",
     days: 6,
     nights: 5,
@@ -74,9 +73,9 @@ window.DESTINATIONS = [
     image: "assets/destinations/amsterdam.jpg",
     alt: "Tree-lined Amsterdam canal and arched brick bridge with moored boats",
     description: "Canals, tulips, chocolate and castles.",
-    external: false,
   },
   {
+    id: "iceland-northern-lights",
     name: "Iceland Northern Lights",
     days: 6,
     nights: 5,
@@ -84,9 +83,9 @@ window.DESTINATIONS = [
     image: "assets/destinations/iceland.jpg",
     alt: "Green and violet Aurora Borealis glowing over a calm mountain lake in Iceland",
     description: "Glaciers, waterfalls and the aurora.",
-    external: false,
   },
   {
+    id: "istanbul-cappadocia",
     name: "Istanbul & Cappadocia",
     days: 7,
     nights: 6,
@@ -94,6 +93,5 @@ window.DESTINATIONS = [
     image: "assets/destinations/istanbul.jpg",
     alt: "Hot-air balloons drifting over Cappadocia valleys and rock formations at sunrise",
     description: "Hot-air balloons, bazaars and old mosques.",
-    external: false,
   },
 ];
